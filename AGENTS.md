@@ -32,3 +32,5 @@ use the editor.
 ## App structure
 - Keep the shared website header, footer, and community invitation in `src/components/site.tsx`; each content section has its own TanStack route for navigation and sharing.
 - Keep educational calculator math in browser-safe helpers with unit tests; measurements remain unsaved for privacy.
+
+- Lovable Cloud is connected; use its generated integration for future stored data or app-owned accounts, rather than importing the abandoned source’s MongoDB runtime.

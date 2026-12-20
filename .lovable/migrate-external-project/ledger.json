@@ -1,0 +1,93 @@
+[
+  {
+    "capability": "code",
+    "source": "pepgirl.com React source",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "schema",
+    "source": "MongoDB models",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "records",
+    "source": "MongoDB live records not exported",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "auth identities",
+    "source": "MongoDB users not exported",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "authorization",
+    "source": "admin-only mutations",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "public original logo and Erica photograph URLs",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "external providers",
+    "source": "Skool community and affiliate destinations",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "public endpoints",
+    "source": "FastAPI catalog and auth APIs",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "schedules",
+    "source": "no recurring work in source",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "price scraping",
+    "source": "admin URL and CSS selector fetch",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "secrets",
+    "source": "old MongoDB and JWT settings",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "cutover",
+    "source": "old hosting unknown",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  },
+  {
+    "capability": "verification",
+    "source": "preview and calculator",
+    "outcome": "Not imported: owner chose to keep Optimized Society",
+    "status": "cancelled",
+    "next_action": ""
+  }
+]

@@ -6,3 +6,6 @@
 - [ ] Add the owner's real story and before-and-after photos (waiting for the owner).
 - [ ] Connect the Skool invitation (waiting for the community URL).
 - [ ] Add vendor listings and telehealth appointment links (waiting for the owner's selected services).
+
+- [x] Confirm final source: keep the Optimized Society GitHub website; cancel the Pepgirl.com replacement.
+- [x] Compare the latest Optimized Society archive: all website pages match the current preview.
