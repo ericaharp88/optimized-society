@@ -26,4 +26,8 @@
 
 - [x] Arrange and check the menu with Home, Calculators, Telehealth and Resources on desktop and phone.
 - [x] Keep Vendors in the menu and include Home to open the front page, as confirmed by the owner.
-- [ ] Add the owner’s Telehealth provider links (waiting for the owner to send links).
+- [x] Add and check Orderly Meds on Telehealth using the owner’s affiliate link and ERICA25 code for $25 off.
+
+- [x] Add and check Orderly Peptides with the owner’s supplied link on Telehealth.
+
+- [x] Add and check Lumivera on Telehealth with the owner’s exact link.
