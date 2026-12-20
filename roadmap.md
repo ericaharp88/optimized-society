@@ -25,5 +25,5 @@
 - [x] Remove the price tool and its homepage/navigation links; redirect old price-tool links to the vendor directory.
 
 - [x] Arrange and check the menu with Home, Calculators, Telehealth and Resources on desktop and phone.
-- [ ] Confirm whether Vendors remains in the menu (waiting for the owner; kept for now).
+- [x] Keep Vendors in the menu and include Home to open the front page, as confirmed by the owner.
 - [ ] Add the owner’s Telehealth provider links (waiting for the owner to send links).
