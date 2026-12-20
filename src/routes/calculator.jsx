@@ -12,7 +12,7 @@ function Calculator() {
   const [bacWaterMl, setBacWaterMl] = useState("");
   const [vialSize, setVialSize] = useState(null);
   const [doseValue, setDoseValue] = useState("");
-  const [doseUnit, setDoseUnit] = useState("mcg"); // mg | mcg | IU
+  const [doseUnit, setDoseUnit] = useState("mg"); // mg | mcg
   const [frequency, setFrequency] = useState({ label: "Daily", perWeek: 7, sub: "1x/day" });
   const syringeUnits = 100; // U-100 standard
 
@@ -112,6 +112,7 @@ function Calculator() {
                     key={u}
                     onClick={() => setDoseUnit(u)}
                     data-testid={`unit-${u}`}
+                    aria-pressed={doseUnit === u}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase transition ${
                       doseUnit === u
                         ? "bg-[#B87A6A] text-white shadow"

@@ -49,3 +49,4 @@
 
 - [x] Add the public-page sitemap and verify exclusions.
 - [x] Fix the homepage social image address and verify its size.
+- [x] Set the calculator dose unit to mg by default and check it in the preview.
