@@ -20,3 +20,6 @@
 - [x] Update IronWithin’s logo and place it at the top of vendor listings.
 
 - [x] Fix calculator formatting, invalid-input results, and stale estimates; test all three tools.
+
+- [x] Price tool: load all in-stock Modified Aminos and Amino Well USA products; correct RE:SEQ, Scantifix and Auro entries; hide products without prices.
+- [ ] Price tool: IronWithin Research (4 older prices, unverified) and Glow Aminos (none) need a price list from the owner — their catalogs require a login.

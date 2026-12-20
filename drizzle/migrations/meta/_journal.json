@@ -29,6 +29,13 @@
       "when": 1797738932949,
       "tag": "0003_optimized_price_tool_sorting",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797739943261,
+      "tag": "0004_price_tool_only_priced_products",
+      "breakpoints": true
     }
   ]
 }

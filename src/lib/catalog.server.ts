@@ -9,7 +9,7 @@ export function publicCatalogClient() {
   const headers=new Headers(init?.headers);if(key.startsWith('sb_')&&headers.get('Authorization')===`Bearer ${key}`)headers.delete('Authorization');headers.set('apikey',key);return fetch(input,{...init,headers});
  }}});
 }
-const scrapeHosts=new Set(["reseq.io", "aurowellness.com", "celmade.com", "peptidetech.co", "scantifix.com", "solasscience.shop", "glowaminos.com", "modifiedaminos.shop", "routineskin.com", "aminowellusa.com", "felixchem.is", "ironwithin.io", "vectorresearch.io", "www.reseq.io", "www.aurowellness.com", "www.celmade.com", "www.peptidetech.co", "www.scantifix.com", "www.solasscience.shop", "www.glowaminos.com", "www.modifiedaminos.shop", "www.routineskin.com", "www.aminowellusa.com", "www.felixchem.is", "www.ironwithin.io", "www.vectorresearch.io"]);
+const scrapeHosts=new Set(["reseq.io", "aurowellness.com", "celmade.com", "scantifix.com", "glowaminos.com", "modifiedaminos.shop", "routineskin.com", "aminowellusa.com", "ironwithin.io", "www.reseq.io", "www.aurowellness.com", "www.celmade.com", "www.scantifix.com", "www.glowaminos.com", "www.modifiedaminos.shop", "www.routineskin.com", "www.aminowellusa.com", "www.ironwithin.io"]);
 export function validateScrapeUrl(value:string):URL {
  const url=new URL(value);
  if(url.protocol!=='https:'||url.username||url.password||url.port||!scrapeHosts.has(url.hostname))throw new Error('Price refresh supports the supported Optimized Society vendor websites over HTTPS only.');
