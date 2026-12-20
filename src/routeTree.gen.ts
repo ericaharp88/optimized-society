@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CalculatorsRouteImport } from './routes/calculators'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SkinCareRouteImport } from './routes/skin-care'
+import { Route as TelehealthRouteImport } from './routes/telehealth'
+import { Route as VendorsRouteImport } from './routes/vendors'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CalculatorsRoute = CalculatorsRouteImport.update({
+  id: '/calculators',
+  path: '/calculators',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkinCareRoute = SkinCareRouteImport.update({
+  id: '/skin-care',
+  path: '/skin-care',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TelehealthRoute = TelehealthRouteImport.update({
+  id: '/telehealth',
+  path: '/telehealth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendorsRoute = VendorsRouteImport.update({
+  id: '/vendors',
+  path: '/vendors',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/calculators': typeof CalculatorsRoute
+  '/resources': typeof ResourcesRoute
+  '/skin-care': typeof SkinCareRoute
+  '/telehealth': typeof TelehealthRoute
+  '/vendors': typeof VendorsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calculators': typeof CalculatorsRoute
+  '/resources': typeof ResourcesRoute
+  '/skin-care': typeof SkinCareRoute
+  '/telehealth': typeof TelehealthRoute
+  '/vendors': typeof VendorsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/calculators': typeof CalculatorsRoute
+  '/resources': typeof ResourcesRoute
+  '/skin-care': typeof SkinCareRoute
+  '/telehealth': typeof TelehealthRoute
+  '/vendors': typeof VendorsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/calculators'
+    | '/resources'
+    | '/skin-care'
+    | '/telehealth'
+    | '/vendors'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/calculators'
+    | '/resources'
+    | '/skin-care'
+    | '/telehealth'
+    | '/vendors'
+  id:
+    | '__root__'
+    | '/'
+    | '/calculators'
+    | '/resources'
+    | '/skin-care'
+    | '/telehealth'
+    | '/vendors'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CalculatorsRoute: typeof CalculatorsRoute
+  ResourcesRoute: typeof ResourcesRoute
+  SkinCareRoute: typeof SkinCareRoute
+  TelehealthRoute: typeof TelehealthRoute
+  VendorsRoute: typeof VendorsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/calculators': {
+      id: '/calculators'
+      path: '/calculators'
+      fullPath: '/calculators'
+      preLoaderRoute: typeof CalculatorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skin-care': {
+      id: '/skin-care'
+      path: '/skin-care'
+      fullPath: '/skin-care'
+      preLoaderRoute: typeof SkinCareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/telehealth': {
+      id: '/telehealth'
+      path: '/telehealth'
+      fullPath: '/telehealth'
+      preLoaderRoute: typeof TelehealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendors': {
+      id: '/vendors'
+      path: '/vendors'
+      fullPath: '/vendors'
+      preLoaderRoute: typeof VendorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CalculatorsRoute: CalculatorsRoute,
+  ResourcesRoute: ResourcesRoute,
+  SkinCareRoute: SkinCareRoute,
+  TelehealthRoute: TelehealthRoute,
+  VendorsRoute: VendorsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

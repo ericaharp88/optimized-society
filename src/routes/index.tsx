@@ -1,23 +1,7 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ArrowUpRight, Heart, Leaf, Sparkles, ShieldCheck, Stethoscope, Calculator, BookOpen, ShoppingBag } from 'lucide-react';
+import { CommunityBanner, JoinButton, pageHead } from '@/components/site';
+import wellness from '@/assets/wellness.asset.json';
+export const Route = createFileRoute('/')({head:()=>pageHead('Wellness, on your terms','Explore wellness resources, skin care, telehealth, and a supportive Skool community. Join Optimized Society for a $5 one-time fee.'),component:Home});
+const areas = [ {title:'Trusted vendors',text:'A thoughtful place to start your search for wellness essentials.',to:'/vendors',icon:ShoppingBag}, {title:'Telehealth',text:'Understand your options for care, wherever you are.',to:'/telehealth',icon:Stethoscope}, {title:'Skin care',text:'Simple routines. Thoughtful ingredients. A little more you.',to:'/skin-care',icon:Sparkles}, {title:'Calculators',text:'Helpful tools to bring a little clarity to your journey.',to:'/calculators',icon:Calculator}, {title:'Resources',text:'Learn at your own pace, one useful insight at a time.',to:'/resources',icon:BookOpen} ] as const;
+function Home(){return <main><section className="home-hero"><div className="hero-copy"><div className="eyebrow"><span className="tiny-line"/> YOUR WELLNESS. YOUR WAY.</div><h1>A little more balance.<br/>A little more <em>you.</em></h1><p>A thoughtful space for wellness, skin care, and becoming your best self. Real conversations. Helpful resources. A society that grows with you.</p><div className="hero-buttons"><JoinButton>Find your people <ArrowUpRight size={17}/></JoinButton><Link to="/resources" className="button button-outline">Explore resources <ArrowRight size={16}/></Link></div><div className="hero-note"><span className="heart-disc"><Heart size={16}/></span><span>Your next chapter starts with a <strong>$5 one-time join fee.</strong></span></div></div><div className="hero-visual"><img src={wellness.url} alt="Sunlit ceramic vase, olive branches, and blush skin care essentials on beige linen" fetchPriority="high"/><div className="image-caption"><span className="caption-flower">✳</span><div>A softer approach.<br/><em>A stronger you.</em></div></div><span className="image-side-label">WELLNESS IS A JOURNEY, NOT A DESTINATION</span></div></section><section className="values-strip" aria-label="Our approach"><span><Leaf/> Wellness, made approachable</span><i/><span><Heart/> Community over comparison</span><i/><span><ShieldCheck/> Informed, intentional choices</span><i/><span><Sparkles/> Progress, not perfection</span></section><section className="explore-section"><div className="section-heading"><div><span className="eyebrow">A PLACE FOR EVERY PART OF YOU</span><h2>Explore your next step.</h2></div><p>A few thoughtfully chosen paths.<br/>One journey that’s entirely yours.</p></div><div className="explore-grid">{areas.map(area=><Link key={area.to} to={area.to} className="explore-card"><span className="card-icon"><area.icon size={25} strokeWidth={1.3}/></span><h3>{area.title}</h3><p>{area.text}</p><span className="card-link">Explore <ArrowUpRight size={17}/></span></Link>)}</div></section><section className="story-section" id="my-story"><div className="story-visual"><div className="photo-pair"><div><Heart size={28} strokeWidth={1}/><span>Before</span></div><div><Sparkles size={28} strokeWidth={1}/><span>After</span></div></div><p>My personal transformation photos are coming soon.</p><span className="story-sticker">Every chapter<br/><em>counts.</em></span></div><div className="story-copy"><span className="eyebrow">THE HEART BEHIND THE SOCIETY</span><h2>A personal journey.<br/><em>A shared purpose.</em></h2><p>Behind Optimized Society is a personal story. This space will share the journey, the lessons along the way, and the before-and-after moments in the founder’s own words.</p><p className="story-pending">My full story is coming soon. In the meantime, explore the resources and find a little inspiration for your own next chapter.</p><Link to="/resources" className="text-link">Find inspiration for your journey <ArrowRight size={17}/></Link></div></section><CommunityBanner/></main>}
