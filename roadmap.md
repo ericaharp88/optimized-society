@@ -1,5 +1,5 @@
 # Current work
-- [ ] Import https://github.com/ericaharp88/optimized-society.git (waiting for a code ZIP; public access returned 404).
+- [x] Download and compare the public GitHub repository: all 75 application files match the website already in Lovable.
 - [x] Create the pink-and-beige homepage and five content pages.
 - [x] Check educational calculator, all page links, community invitation, and phone navigation.
 - [x] Check the website build and calculator tests.
