@@ -33,4 +33,7 @@ use the editor.
 - Keep the shared website header, footer, and community invitation in `src/components/site.tsx`; each content section has its own TanStack route for navigation and sharing.
 - Keep educational calculator math in browser-safe helpers with unit tests; measurements remain unsaved for privacy.
 
-- Lovable Cloud is connected; use its generated integration for future stored data or app-owned accounts, rather than importing the abandoned source’s MongoDB runtime.
+- Lovable Cloud is connected; use its generated integration for future stored data or app-owned accounts, rather than importing the source’s MongoDB runtime.
+
+- Preserve the imported Pepgirl JSX pages while using TanStack routes; allowJs supports the source without changing pinned framework versions.
+- Keep the admin page client-rendered and gate its loader through a server-verified role check; every catalog write separately verifies the authenticated administrator.

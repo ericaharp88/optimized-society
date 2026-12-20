@@ -11,6 +11,8 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader, SiteFooter } from "@/components/site";
+import { PepgirlAuthProvider } from "@/hooks/use-pepgirl-auth";
+import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -83,11 +85,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Optimized Society" },
-      { name: "description", content: "A thoughtful space for wellness, skin care, and community." },
-      { name: "author", content: "Optimized Society" },
-      { property: "og:title", content: "Optimized Society" },
-      { property: "og:description", content: "A thoughtful space for wellness, skin care, and community." },
+      { title: "The Optimized Society" },
+      { name: "description", content: "Optimize your health. Elevate your life. Peptide education, wellness, and community with Erica." },
+      { name: "author", content: "The Optimized Society" },
+      { property: "og:title", content: "The Optimized Society" },
+      { property: "og:description", content: "Optimize your health. Elevate your life. Peptide education, wellness, and community with Erica." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -96,8 +98,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Italiana&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -126,9 +128,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <PepgirlAuthProvider>
       <SiteHeader />
-      <Outlet />
+      <main className="min-h-[50vh]"><Outlet /></main>
       <SiteFooter />
+      <Toaster />
+      </PepgirlAuthProvider>
     </QueryClientProvider>
   );
 }

@@ -1,5 +1,34 @@
 {
   "version": "7",
   "dialect": "postgresql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797738270767,
+      "tag": "0000_import_pepgirl_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797738385774,
+      "tag": "0001_pepgirl_comparison_pages",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797738793242,
+      "tag": "0002_restore_intended_optimized_site",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797738932949,
+      "tag": "0003_optimized_price_tool_sorting",
+      "breakpoints": true
+    }
+  ]
 }

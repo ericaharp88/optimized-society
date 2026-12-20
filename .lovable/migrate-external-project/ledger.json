@@ -1,93 +1,100 @@
 [
   {
     "capability": "code",
-    "source": "pepgirl.com React source",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Recreated intended Optimized Society public website and imported public records; checked pages, filters, calculators, review removal and vendor exclusions",
+    "status": "verified",
     "next_action": ""
   },
   {
     "capability": "schema",
-    "source": "MongoDB models",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Recreated intended Optimized Society public website and imported public records; checked pages, filters, calculators, review removal and vendor exclusions",
+    "status": "verified",
     "next_action": ""
   },
   {
     "capability": "records",
-    "source": "MongoDB live records not exported",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Recreated intended Optimized Society public website and imported public records; checked pages, filters, calculators, review removal and vendor exclusions",
+    "status": "verified",
     "next_action": ""
   },
   {
     "capability": "auth identities",
-    "source": "MongoDB users not exported",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
-    "next_action": ""
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Migrate original Pepgirl.com source to Lovable",
+    "status": "pending",
+    "next_action": "Existing private user export and verified owner account required"
   },
   {
     "capability": "authorization",
-    "source": "admin-only mutations",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
-    "next_action": ""
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Public catalog reads and protected administrator writes; unsigned visitor redirected to sign-in",
+    "status": "verified",
+    "next_action": "Assign owner role after account is provided"
   },
   {
     "capability": "uploaded file bytes",
-    "source": "public original logo and Erica photograph URLs",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Recreated intended Optimized Society public website and imported public records; checked pages, filters, calculators, review removal and vendor exclusions",
+    "status": "verified",
     "next_action": ""
   },
   {
     "capability": "external providers",
-    "source": "Skool community and affiliate destinations",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Recreated intended Optimized Society public website and imported public records; checked pages, filters, calculators, review removal and vendor exclusions",
+    "status": "verified",
     "next_action": ""
   },
   {
     "capability": "public endpoints",
-    "source": "FastAPI catalog and auth APIs",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
-    "next_action": ""
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Migrate original Pepgirl.com source to Lovable",
+    "status": "pending",
+    "next_action": "Confirm outside callers and publish/domain cutover; private source accounts and old API are not migrated"
   },
   {
     "capability": "schedules",
-    "source": "no recurring work in source",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "No recurring schedules detected",
+    "status": "verified",
     "next_action": ""
   },
   {
     "capability": "price scraping",
-    "source": "admin URL and CSS selector fetch",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
-    "next_action": ""
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Migrate original Pepgirl.com source to Lovable",
+    "status": "pending",
+    "next_action": "Original source has empty product selectors; administrator can edit them for manual refresh. Login-only and AI scraping not recreated or verified."
   },
   {
     "capability": "secrets",
-    "source": "old MongoDB and JWT settings",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Replaced source MongoDB and default-password auth with Lovable Cloud",
+    "status": "verified",
     "next_action": ""
   },
   {
     "capability": "cutover",
-    "source": "old hosting unknown",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
-    "next_action": ""
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Migrate original Pepgirl.com source to Lovable",
+    "status": "pending",
+    "next_action": "Confirm outside callers and publish/domain cutover; private source accounts and old API are not migrated"
   },
   {
     "capability": "verification",
-    "source": "preview and calculator",
-    "outcome": "Not imported: owner chose to keep Optimized Society",
-    "status": "cancelled",
+    "source": "Owner-provided peptide-dosing-1.preview.emergentagent.com website",
+    "outcome": "Recreated intended Optimized Society public website and imported public records; checked pages, filters, calculators, review removal and vendor exclusions",
+    "status": "verified",
     "next_action": ""
+  },
+  {
+    "capability": "newsletter",
+    "source": "Intended website newsletter form",
+    "outcome": "New subscriptions stored privately; automatic weekly sending and original subscribers not migrated",
+    "status": "pending",
+    "next_action": "Owner to provide existing subscribers and newsletter sending configuration; no scheduled emails activated"
   }
 ]
