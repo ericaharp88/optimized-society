@@ -11,7 +11,6 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { SiteHeader, SiteFooter } from "@/components/site";
-import { PepgirlAuthProvider } from "@/hooks/use-pepgirl-auth";
 import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
@@ -129,12 +128,10 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <PepgirlAuthProvider>
       <SiteHeader />
       <main className="min-h-[50vh]"><Outlet /></main>
       <SiteFooter />
       <Toaster />
-      </PepgirlAuthProvider>
     </QueryClientProvider>
   );
 }

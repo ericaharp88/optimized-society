@@ -1,16 +1,7 @@
-import { createFileRoute, useNavigate, useHydrated } from '@tanstack/react-router';
-import { useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Button } from '@/components/ui/button';
-import { pageHead } from '@/components/site';
-export const Route=createFileRoute('/auth')({staticData: { sitemap: false },head:()=>({meta:[...pageHead('Admin login','Sign in to manage the Optimized Society catalog.').meta,{name:'robots',content:'noindex'}]}),component:Auth});
-function Auth(){const navigate=useNavigate();const ready=useHydrated();const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const [create,setCreate]=useState(false);
- async function submit(event:React.FormEvent){event.preventDefault();setBusy(true);setMessage('');try{
-  if(create){const result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:`${window.location.origin}/auth`}});if(result.error)throw result.error;setMessage('Check your email to confirm your account. Administrator access must be assigned by the site owner.');}
-  else{const result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;await navigate({to:'/admin'});}
- }catch(error){setMessage(error instanceof Error?error.message:'Unable to sign in.');}finally{setBusy(false);}}
- async function reset(){if(!email){setMessage('Enter your email address first.');return;}setBusy(true);const result=await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/reset-password`});setMessage(result.error?result.error.message:'If an account exists, a password reset email has been sent.');setBusy(false);}
- return <div className="max-w-md mx-auto px-6 py-24"><div className="border-b border-foreground pb-4 mb-8"><div className="eyebrow text-primary mb-3">Restricted</div><h1 className="text-4xl font-black tracking-tighter">{create?'Create account':'Admin login'}</h1></div><form onSubmit={submit} className="space-y-6" data-testid="login-form"><div><Label htmlFor="email">Email</Label><Input id="email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} required data-testid="login-email" className="rounded-none border-foreground mt-2 h-12"/></div><div><Label htmlFor="password">Password</Label><Input id="password" type="password" minLength={8} autoComplete={create?'new-password':'current-password'} value={password} onChange={e=>setPassword(e.target.value)} required data-testid="login-password" className="rounded-none border-foreground mt-2 h-12"/></div><Button type="submit" disabled={busy||!ready} data-testid="login-submit" className="w-full rounded-none h-12">{busy?'Please wait…':create?'Create account':'Sign in'}</Button>{message&&<p role="status" className="text-sm leading-relaxed">{message}</p>}</form><div className="mt-6 flex flex-wrap gap-4"><button onClick={()=>{setCreate(!create);setMessage('');}} className="text-sm underline">{create?'Back to sign in':'Create account'}</button><button onClick={reset} disabled={busy||!ready} className="text-sm underline">Forgot password?</button></div><p className="mt-8 text-sm text-muted-foreground">Existing Optimized Society accounts have not been imported. An account does not automatically receive administrator access.</p></div>;
-}
+import { createFileRoute, redirect } from '@tanstack/react-router';
+
+// Preserve old links without exposing the retired administrator tools.
+export const Route = createFileRoute('/auth')({
+  staticData: { sitemap: false },
+  beforeLoad: () => { throw redirect({ to: '/', statusCode: 301 }); },
+});

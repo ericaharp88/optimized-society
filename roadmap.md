@@ -4,8 +4,8 @@
 - [x] Restore its real public vendor, resource and price records in Lovable Cloud.
 - [x] Match its vendor directory, peptide price tool and calculator.
 - [x] Check the preview, navigation, calculations and access restrictions.
-- [ ] Enable administrator access for the owner's verified account (waiting for the owner).
-- [ ] Migrate existing private accounts, newsletter subscribers and outside integrations (waiting for exports/configuration).
+- [x] Retire administrator access setup at the owner’s request.
+- [ ] Migrate newsletter subscribers and outside integrations only if supplied by the owner (waiting for exports/configuration).
 
 - [x] Confirm $5 one-time community fee and recreate the website from the supplied link.
 
@@ -50,3 +50,8 @@
 - [x] Add the public-page sitemap and verify exclusions.
 - [x] Fix the homepage social image address and verify its size.
 - [x] Set the calculator dose unit to mg by default and check it in the preview.
+
+- [x] Remove the admin dashboard, login and editing actions; check public content and old links on desktop and phone.
+
+- [x] Verify mg default and calculations at both calculator entry points on desktop and phone; confirm the live site still uses the older published mcg version.
+- [ ] Publish the admin removal and existing mg default to the live site (waiting for the owner to publish).

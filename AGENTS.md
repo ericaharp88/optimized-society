@@ -36,6 +36,6 @@ use the editor.
 - Lovable Cloud is connected; use its generated integration for future stored data or app-owned accounts, rather than importing the source’s MongoDB runtime.
 
 - Preserve the imported Pepgirl JSX pages while using TanStack routes; allowJs supports the source without changing pinned framework versions.
-- Keep the admin page client-rendered and gate its loader through a server-verified role check; every catalog write separately verifies the authenticated administrator.
+- The public website has no administrator UI or catalog-editing server functions; retain Cloud catalog reads so removing admin tools does not erase public content.
 
 - Keep the sitemap router-derived with an explicit staticData.sitemap decision on every route; exclude private subtrees so new pages cannot leak into search discovery.
