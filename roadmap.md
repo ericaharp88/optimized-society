@@ -42,3 +42,7 @@
 
 - [x] Add Amino Well USA’s official logo and check its vendor listing.
 - [x] Remove Telehealth from the Vendors page while keeping the separate Telehealth page.
+
+- [x] Show nickname guides on every vendor card, with honest notices where vendor-specific names are unavailable.
+
+- [x] Replace the homepage vendor message with the owner’s wording: 4+ vetted vendors.
