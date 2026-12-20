@@ -4,7 +4,7 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/components/site";
 import { calculateReconstitution } from "@/lib/reconstitution";
-export const Route=createFileRoute("/calculator")({head:()=>pageHead("Calculator","Research-only peptide concentration and U-100 volume calculator."),validateSearch:z.object({tab:z.string().optional()}),component:Calculator});
+export const Route=createFileRoute("/calculator")({staticData: { sitemap: true },head:()=>pageHead("Calculator","Research-only peptide concentration and U-100 volume calculator."),validateSearch:z.object({tab:z.string().optional()}),component:Calculator});
 
 function Calculator() {
   const state=Route.useSearch();const search={tab:['reconstitute','tdee','bmi'].includes(state.tab)?state.tab:'reconstitute'};const navigate=Route.useNavigate();

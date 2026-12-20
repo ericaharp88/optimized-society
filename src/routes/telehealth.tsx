@@ -6,7 +6,7 @@ import lumiveraLogo from "@/assets/lumivera-logo.asset.json";
 import dearBrightlyLogo from "@/assets/dear-brightly-logo.asset.json";
 import personaLogo from "@/assets/persona-nutrition-logo.asset.json";
 
-export const Route = createFileRoute("/telehealth")({
+export const Route = createFileRoute("/telehealth")({staticData: { sitemap: true },
   head: () => pageHead("Telehealth", "Telehealth provider links curated by Erica for The Optimized Society."),
   component: Telehealth,
 });

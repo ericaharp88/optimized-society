@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { pageHead } from '@/components/site';
-export const Route=createFileRoute('/auth')({head:()=>pageHead('Admin login','Sign in to manage the Optimized Society catalog.'),component:Auth});
+export const Route=createFileRoute('/auth')({staticData: { sitemap: false },head:()=>({meta:[...pageHead('Admin login','Sign in to manage the Optimized Society catalog.').meta,{name:'robots',content:'noindex'}]}),component:Auth});
 function Auth(){const navigate=useNavigate();const ready=useHydrated();const [email,setEmail]=useState('');const [password,setPassword]=useState('');const [busy,setBusy]=useState(false);const [message,setMessage]=useState('');const [create,setCreate]=useState(false);
  async function submit(event:React.FormEvent){event.preventDefault();setBusy(true);setMessage('');try{
   if(create){const result=await supabase.auth.signUp({email,password,options:{emailRedirectTo:`${window.location.origin}/auth`}});if(result.error)throw result.error;setMessage('Check your email to confirm your account. Administrator access must be assigned by the site owner.');}

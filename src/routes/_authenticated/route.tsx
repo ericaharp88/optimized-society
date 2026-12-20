@@ -21,7 +21,7 @@ import { supabase } from '@/integrations/supabase/client'
 // Lovable's Supabase auth scaffolds use `/auth`; change this if the app uses another sign-in route.
 const SIGN_IN_ROUTE = '/auth'
 
-export const Route = createFileRoute('/_authenticated')({
+export const Route = createFileRoute('/_authenticated')({staticData: { sitemap: "exclude-subtree" },
   ssr: false,
   beforeLoad: async () => {
     const { data, error } = await supabase.auth.getUser()

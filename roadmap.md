@@ -46,3 +46,6 @@
 - [x] Show nickname guides on every vendor card, with honest notices where vendor-specific names are unavailable.
 
 - [x] Replace the homepage vendor message with the owner’s wording: 4+ vetted vendors.
+
+- [x] Add the public-page sitemap and verify exclusions.
+- [x] Fix the homepage social image address and verify its size.

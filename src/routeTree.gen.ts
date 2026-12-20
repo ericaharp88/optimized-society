@@ -18,6 +18,7 @@ import { Route as CompareRouteImport } from './routes/compare'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SkinCareRouteImport } from './routes/skin-care'
 import { Route as TelehealthRouteImport } from './routes/telehealth'
 import { Route as UnauthorizedRouteImport } from './routes/unauthorized'
@@ -68,6 +69,11 @@ const ResourcesRoute = ResourcesRouteImport.update({
   path: '/resources',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SkinCareRoute = SkinCareRouteImport.update({
   id: '/skin-care',
   path: '/skin-care',
@@ -103,6 +109,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skin-care': typeof SkinCareRoute
   '/telehealth': typeof TelehealthRoute
   '/unauthorized': typeof UnauthorizedRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skin-care': typeof SkinCareRoute
   '/telehealth': typeof TelehealthRoute
   '/unauthorized': typeof UnauthorizedRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/skin-care': typeof SkinCareRoute
   '/telehealth': typeof TelehealthRoute
   '/unauthorized': typeof UnauthorizedRoute
@@ -152,6 +161,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/reset-password'
     | '/resources'
+    | '/sitemap.xml'
     | '/skin-care'
     | '/telehealth'
     | '/unauthorized'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/reset-password'
     | '/resources'
+    | '/sitemap.xml'
     | '/skin-care'
     | '/telehealth'
     | '/unauthorized'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/reset-password'
     | '/resources'
+    | '/sitemap.xml'
     | '/skin-care'
     | '/telehealth'
     | '/unauthorized'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SkinCareRoute: typeof SkinCareRoute
   TelehealthRoute: typeof TelehealthRoute
   UnauthorizedRoute: typeof UnauthorizedRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResourcesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/skin-care': {
       id: '/skin-care'
       path: '/skin-care'
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   SkinCareRoute: SkinCareRoute,
   TelehealthRoute: TelehealthRoute,
   UnauthorizedRoute: UnauthorizedRoute,
