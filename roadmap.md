@@ -39,3 +39,6 @@
 - [x] Add official logos and website-checked short descriptions for all five Telehealth listings.
 
 - [x] Move Vendors before Calculators in the desktop and phone menus.
+
+- [x] Add Amino Well USA’s official logo and check its vendor listing.
+- [x] Remove Telehealth from the Vendors page while keeping the separate Telehealth page.
