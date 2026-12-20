@@ -33,3 +33,5 @@
 - [x] Add and check Lumivera on Telehealth with the owner’s exact link.
 
 - [x] Add and check Dear Brightly on Telehealth with the owner’s exact link.
+
+- [x] Add and check Persona Nutrition on Telehealth with the owner’s exact link.
