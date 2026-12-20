@@ -23,3 +23,7 @@
 
 - [x] Price tool: load all in-stock Modified Aminos and Amino Well USA products; correct RE:SEQ, Scantifix and Auro entries; hide products without prices.
 - [x] Remove the price tool and its homepage/navigation links; redirect old price-tool links to the vendor directory.
+
+- [x] Arrange and check the menu with Home, Calculators, Telehealth and Resources on desktop and phone.
+- [ ] Confirm whether Vendors remains in the menu (waiting for the owner; kept for now).
+- [ ] Add the owner’s Telehealth provider links (waiting for the owner to send links).
