@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CalculatorRouteImport } from './routes/calculator'
 import { Route as CalculatorsRouteImport } from './routes/calculators'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as DealsRouteImport } from './routes/deals'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
@@ -52,6 +53,11 @@ const CalculatorsRoute = CalculatorsRouteImport.update({
 const CompareRoute = CompareRouteImport.update({
   id: '/compare',
   path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DealsRoute = DealsRouteImport.update({
+  id: '/deals',
+  path: '/deals',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -106,6 +112,7 @@ export interface FileRoutesByFullPath {
   '/calculator': typeof CalculatorRoute
   '/calculators': typeof CalculatorsRoute
   '/compare': typeof CompareRoute
+  '/deals': typeof DealsRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -122,6 +129,7 @@ export interface FileRoutesByTo {
   '/calculator': typeof CalculatorRoute
   '/calculators': typeof CalculatorsRoute
   '/compare': typeof CompareRoute
+  '/deals': typeof DealsRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -140,6 +148,7 @@ export interface FileRoutesById {
   '/calculator': typeof CalculatorRoute
   '/calculators': typeof CalculatorsRoute
   '/compare': typeof CompareRoute
+  '/deals': typeof DealsRoute
   '/login': typeof LoginRoute
   '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/calculator'
     | '/calculators'
     | '/compare'
+    | '/deals'
     | '/login'
     | '/reset-password'
     | '/resources'
@@ -174,6 +184,7 @@ export interface FileRouteTypes {
     | '/calculator'
     | '/calculators'
     | '/compare'
+    | '/deals'
     | '/login'
     | '/reset-password'
     | '/resources'
@@ -191,6 +202,7 @@ export interface FileRouteTypes {
     | '/calculator'
     | '/calculators'
     | '/compare'
+    | '/deals'
     | '/login'
     | '/reset-password'
     | '/resources'
@@ -209,6 +221,7 @@ export interface RootRouteChildren {
   CalculatorRoute: typeof CalculatorRoute
   CalculatorsRoute: typeof CalculatorsRoute
   CompareRoute: typeof CompareRoute
+  DealsRoute: typeof DealsRoute
   LoginRoute: typeof LoginRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
@@ -261,6 +274,13 @@ declare module '@tanstack/react-router' {
       path: '/compare'
       fullPath: '/compare'
       preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deals': {
+      id: '/deals'
+      path: '/deals'
+      fullPath: '/deals'
+      preLoaderRoute: typeof DealsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -347,6 +367,7 @@ const rootRouteChildren: RootRouteChildren = {
   CalculatorRoute: CalculatorRoute,
   CalculatorsRoute: CalculatorsRoute,
   CompareRoute: CompareRoute,
+  DealsRoute: DealsRoute,
   LoginRoute: LoginRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,

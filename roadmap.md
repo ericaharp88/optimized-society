@@ -55,3 +55,5 @@
 
 - [x] Verify mg default and calculations at both calculator entry points on desktop and phone; confirm the live site still uses the older published mcg version.
 - [ ] Publish the admin removal and existing mg default to the live site (waiting for the owner to publish).
+
+- [x] Integrate Erica’s live daily deals page into the site navigation and verify its desktop and phone display.
