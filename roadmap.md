@@ -35,3 +35,7 @@
 - [x] Add and check Dear Brightly on Telehealth with the owner’s exact link.
 
 - [x] Add and check Persona Nutrition on Telehealth with the owner’s exact link.
+
+- [x] Add official logos and website-checked short descriptions for all five Telehealth listings.
+
+- [x] Move Vendors before Calculators in the desktop and phone menus.
