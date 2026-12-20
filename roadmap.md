@@ -9,3 +9,6 @@
 
 - [x] Confirm final source: keep the Optimized Society GitHub website; cancel the Pepgirl.com replacement.
 - [x] Compare the latest Optimized Society archive: all website pages match the current preview.
+
+- [x] Check every Optimized Society GitHub branch and its earlier homepage: only the Lovable website and blank starter are present.
+- [ ] Replace the rejected Lovable design with the original Optimized Society website (waiting for the original source ZIP or a different repository containing it).
