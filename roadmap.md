@@ -16,3 +16,5 @@
 - [x] Remove Solas Science, Felix Chems and Peptide Tech across the site.
 
 - [x] Remove Vector Research across the site.
+
+- [x] Update IronWithin’s logo and place it at the top of vendor listings.
