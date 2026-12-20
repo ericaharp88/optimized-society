@@ -31,3 +31,5 @@
 - [x] Add and check Orderly Peptides with the owner’s supplied link on Telehealth.
 
 - [x] Add and check Lumivera on Telehealth with the owner’s exact link.
+
+- [x] Add and check Dear Brightly on Telehealth with the owner’s exact link.

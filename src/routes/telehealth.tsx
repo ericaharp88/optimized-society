@@ -29,6 +29,11 @@ function Telehealth() {
       <h2 className="font-serif-luxe text-3xl font-semibold">Lumivera</h2>
       <a href="https://lumivera.com?_ef_transaction_id=&oid=10&affid=1009" target="_blank" rel="noopener noreferrer sponsored" className="inline-flex mt-6 rounded-full bg-primary text-primary-foreground px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-foreground">Visit Lumivera →</a>
     </section>
+    <section className="rounded-2xl border border-border bg-card p-8 lg:p-10">
+      <div className="eyebrow text-primary mb-3">Telehealth</div>
+      <h2 className="font-serif-luxe text-3xl font-semibold">Dear Brightly</h2>
+      <a href="https://www.tzca1z1u.com/2LRLN26/55M6S/" target="_blank" rel="noopener noreferrer sponsored" className="inline-flex mt-6 rounded-full bg-primary text-primary-foreground px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-foreground">Visit Dear Brightly →</a>
+    </section>
     </div>
     <p className="text-sm text-muted-foreground mt-6 max-w-2xl leading-relaxed">Always consult a qualified healthcare professional for medical advice and treatment decisions. Confirm discount eligibility and terms with the provider.</p>
   </div>;
