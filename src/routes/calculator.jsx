@@ -7,7 +7,7 @@ import { calculateReconstitution } from "@/lib/reconstitution";
 export const Route=createFileRoute("/calculator")({head:()=>pageHead("Calculator","Research-only peptide concentration and U-100 volume calculator."),validateSearch:z.object({tab:z.string().optional()}),component:Calculator});
 
 function Calculator() {
-  const state=Route.useSearch();const search={tab:state.tab??'reconstitute'};const navigate=Route.useNavigate();
+  const state=Route.useSearch();const search={tab:['reconstitute','tdee','bmi'].includes(state.tab)?state.tab:'reconstitute'};const navigate=Route.useNavigate();
   const [peptideMg, setPeptideMg] = useState("");
   const [bacWaterMl, setBacWaterMl] = useState("");
   const [vialSize, setVialSize] = useState(null);
@@ -19,7 +19,9 @@ function Calculator() {
   const result=calculateReconstitution({peptideMg:Number(peptideMg),waterMl:Number(bacWaterMl),dose:Number(doseValue),unit:doseUnit,perWeek:frequency.perWeek,vialMl:vialSize});
   const showError=peptideMg!==''&&bacWaterMl!==''&&doseValue!=='';
 
-  const fmt = (n, d = 2) => (Number.isFinite(n) ? n.toFixed(d) : "—");
+  const validResult = showError && !result.error;
+  const fmt = (n, d = 2) => (n !== "" && n !== null && Number.isFinite(Number(n)) ? Number(n).toFixed(d) : "—");
+  const output = (n, d = 2) => validResult ? fmt(n, d) : "—";
 
   const tabs = ["Reconstitute"];
   const vialPills = [2, 3, 5, 10];
@@ -33,7 +35,7 @@ function Calculator() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       {/* Title card */}
-      <div className="bg-white rounded-[28px] shadow-[0_2px_20px_rgba(255,45,135,0.08)] border border-[#E8CDBF] p-8 lg:p-12">
+      <div className="bg-white rounded-[28px] shadow-[0_2px_20px_rgba(255,45,135,0.08)] border border-[#E8CDBF] p-5 sm:p-8 lg:p-12">
         <h1 className="text-4xl lg:text-5xl font-black tracking-tight font-serif-glam">
           Calculator
         </h1>
@@ -102,7 +104,7 @@ function Calculator() {
                 value={doseValue}
                 onChange={(e) => setDoseValue(e.target.value)}
                 id="research-dose" data-testid="calc-dose-value"
-                className="flex-1 outline-none bg-transparent text-2xl font-bold font-mono py-2"
+                className="min-w-0 w-full flex-1 outline-none bg-transparent text-2xl font-bold font-mono py-2"
               />
               <div className="flex gap-1 bg-[#FBF3EC] rounded-full p-1">
                 {["mg", "mcg"].map((u) => (
@@ -153,6 +155,7 @@ function Calculator() {
         {/* ── YOUR RECIPE ── */}
         <div className="mt-12 pt-10 border-t border-[#E8CDBF]">
           <h2 className="text-2xl font-bold font-serif-glam italic text-[#B87A6A]">Your Recipe</h2>
+          {!showError && <p role="status" className="mt-3 text-sm text-muted-foreground">Enter peptide amount, water volume, and research amount to see your calculation.</p>}
 
           <div className="mt-6 space-y-4">
             <RecipeStep n="1">
@@ -160,8 +163,8 @@ function Calculator() {
               to your <strong className="font-mono">{fmt(peptideMg, 1)} mg</strong> vial.
             </RecipeStep>
             <RecipeStep n="2">
-              Draw <strong className="text-[#B87A6A] font-mono text-xl" data-testid="calc-draw-units">{fmt(result.drawUnits, 1)} units</strong>
-              {" "}({fmt(result.doseMl, 3)} mL) on a U-100 insulin syringe per injection.
+              Draw <strong className="text-[#B87A6A] font-mono text-xl" data-testid="calc-draw-units">{output(result.drawUnits, 1)} units</strong>
+              {" "}({output(result.doseMl, 3)} mL) on a U-100 insulin syringe per injection.
             </RecipeStep>
             <RecipeStep n="3">
               Research amount <strong className="font-mono">{doseValue} {doseUnit}</strong> · {frequency.label.toLowerCase()} ({frequency.sub}).
@@ -171,18 +174,18 @@ function Calculator() {
           {/* Syringe visual */}
           <div className="mt-8 bg-[#0A0A0A] rounded-3xl p-6">
             <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#A0A0A0] mb-3">Visual draw</div>
-            <SyringeVisual draw={result.drawUnits} capacity={syringeUnits} />
+            <SyringeVisual draw={validResult ? result.drawUnits : 0} capacity={syringeUnits} />
           </div>
 
           {/* Vial supply */}
           <div className="mt-6 grid grid-cols-3 gap-3 calc-supply">
-            <SupplyStat value={fmt(result.weeks, 1)} label="weeks of doses" testId="calc-weeks" />
-            <SupplyStat value={fmt(result.dosesPerVial, 0)} label="total doses" testId="calc-doses" />
-            <SupplyStat value={`${fmt(result.concentration, 0)}`} label="mcg / mL" testId="calc-conc" />
+            <SupplyStat value={output(result.weeks, 1)} label="weeks of doses" testId="calc-weeks" />
+            <SupplyStat value={output(result.dosesPerVial, 0)} label="total doses" testId="calc-doses" />
+            <SupplyStat value={`${output(result.concentration, 0)}`} label="mcg / mL" testId="calc-conc" />
           </div>
 
           {showError && result.error && (
-            <div className="mt-6 bg-[#F5DED4] border-2 border-[#B87A6A] rounded-2xl p-4 text-sm text-[#B87A6A] font-semibold" data-testid="calc-error">
+            <div className="mt-6 bg-[#F5DED4] border-2 border-[#B87A6A] rounded-2xl p-4 text-sm text-[#B87A6A] font-semibold" role="alert" data-testid="calc-error">
               ⚠ {result.error}
             </div>
           )}
@@ -227,7 +230,7 @@ function PillInput({ label, suffix, value, onChange, testId }) {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           id={testId} data-testid={testId}
-          className="flex-1 outline-none bg-transparent text-2xl font-bold font-mono py-2 w-full"
+          className="min-w-0 flex-1 outline-none bg-transparent text-2xl font-bold font-mono py-2 w-full"
         />
         <span className="text-xs font-bold uppercase tracking-wider text-[#A0A0A0] ml-2">
           {suffix}

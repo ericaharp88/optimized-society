@@ -18,3 +18,5 @@
 - [x] Remove Vector Research across the site.
 
 - [x] Update IronWithin’s logo and place it at the top of vendor listings.
+
+- [x] Fix calculator formatting, invalid-input results, and stale estimates; test all three tools.
