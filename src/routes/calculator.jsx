@@ -35,11 +35,11 @@ function Calculator() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       {/* Title card */}
-      <div className="bg-white rounded-[28px] shadow-[0_2px_20px_rgba(255,45,135,0.08)] border border-[#E8CDBF] p-5 sm:p-8 lg:p-12">
+      <div className="bg-card rounded-[28px] shadow-brand border border-border p-5 sm:p-8 lg:p-12">
         <h1 className="text-4xl lg:text-5xl font-black tracking-tight font-serif-glam">
           Calculator
         </h1>
-        <p className="text-sm text-[#5C5C5C] mt-2">
+        <p className="text-sm text-muted-foreground mt-2">
           Research use only—not dosing advice or instructions for human use. Calculates concentration and measurement volume.
         </p>
 
@@ -56,7 +56,7 @@ function Calculator() {
               testId="calc-peptide-mg"
             />
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#5C5C5C]">
+              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 Vial size (volume)
               </label>
               <div className="mt-3 grid grid-cols-2 gap-2">
@@ -67,8 +67,8 @@ function Calculator() {
                     data-testid={`vial-${ml}`}
                     className={`py-3 rounded-full border text-sm font-semibold transition ${
                       Number(vialSize) === ml
-                        ? "bg-[#B87A6A] text-white border-[#B87A6A] shadow-[0_4px_14px_rgba(255,45,135,0.35)]"
-                        : "bg-white border-[#E8CDBF] text-[#0A0A0A] hover:border-[#B87A6A]"
+                        ? "bg-primary text-primary-foreground border-primary shadow-brand"
+                        : "bg-card border-border text-foreground hover:border-primary"
                     }`}
                   >
                     {ml} mL
@@ -93,10 +93,10 @@ function Calculator() {
         {/* Step 3 */}
         <Step n="3" title="What's your dose per injection?">
           <div className="relative">
-            <label htmlFor="research-dose" className="text-xs font-semibold uppercase tracking-wider text-[#5C5C5C]">
+            <label htmlFor="research-dose" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Your dose
             </label>
-            <div className="mt-3 flex items-center gap-3 border border-[#E8CDBF] rounded-full pl-6 pr-2 py-1.5 focus-within:border-[#B87A6A]">
+            <div className="mt-3 flex items-center gap-3 border border-border rounded-full pl-6 pr-2 py-1.5 focus-within:border-primary">
               <input
                 type="number"
                 min={0}
@@ -106,7 +106,7 @@ function Calculator() {
                 id="research-dose" data-testid="calc-dose-value"
                 className="min-w-0 w-full flex-1 outline-none bg-transparent text-2xl font-bold font-mono py-2"
               />
-              <div className="flex gap-1 bg-[#FBF3EC] rounded-full p-1">
+              <div className="flex gap-1 bg-secondary rounded-full p-1">
                 {["mg", "mcg"].map((u) => (
                   <button
                     key={u}
@@ -115,8 +115,8 @@ function Calculator() {
                     aria-pressed={doseUnit === u}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold uppercase transition ${
                       doseUnit === u
-                        ? "bg-[#B87A6A] text-white shadow"
-                        : "text-[#5C5C5C] hover:text-[#B87A6A]"
+                        ? "bg-primary text-primary-foreground shadow"
+                        : "text-muted-foreground hover:text-primary"
                     }`}
                   >
                     {u}
@@ -139,12 +139,12 @@ function Calculator() {
                   data-testid={`freq-${f.label.toLowerCase()}`}
                   className={`py-4 rounded-2xl border text-center transition ${
                     active
-                      ? "bg-[#B87A6A] text-white border-[#B87A6A] shadow-[0_4px_14px_rgba(255,45,135,0.35)]"
-                      : "bg-white border-[#E8CDBF] hover:border-[#B87A6A]"
+                      ? "bg-primary text-primary-foreground border-primary shadow-brand"
+                      : "bg-card border-border hover:border-primary"
                   }`}
                 >
                   <div className="text-base font-bold">{f.label}</div>
-                  <div className={`text-[10px] uppercase tracking-wider mt-1 ${active ? "text-white/80" : "text-[#A0A0A0]"}`}>
+                  <div className={`text-[10px] uppercase tracking-wider mt-1 ${active ? "text-primary-foreground/80" : "text-muted-foreground"}`}>
                     {f.sub}
                   </div>
                 </button>
@@ -154,17 +154,17 @@ function Calculator() {
         </Step>
 
         {/* ── YOUR RECIPE ── */}
-        <div className="mt-12 pt-10 border-t border-[#E8CDBF]">
-          <h2 className="text-2xl font-bold font-serif-glam italic text-[#B87A6A]">Your Recipe</h2>
+        <div className="mt-12 pt-10 border-t border-border">
+          <h2 className="text-2xl font-bold font-serif-glam italic text-primary">Your Recipe</h2>
           {!showError && <p role="status" className="mt-3 text-sm text-muted-foreground">Enter peptide amount, water volume, and research amount to see your calculation.</p>}
 
           <div className="mt-6 space-y-4">
             <RecipeStep n="1">
-              Add <strong className="text-[#B87A6A] font-mono">{fmt(bacWaterMl, 1)} mL</strong> of BAC water
+              Add <strong className="text-primary font-mono">{fmt(bacWaterMl, 1)} mL</strong> of BAC water
               to your <strong className="font-mono">{fmt(peptideMg, 1)} mg</strong> vial.
             </RecipeStep>
             <RecipeStep n="2">
-              Draw <strong className="text-[#B87A6A] font-mono text-xl" data-testid="calc-draw-units">{output(result.drawUnits, 1)} units</strong>
+              Draw <strong className="text-primary font-mono text-xl" data-testid="calc-draw-units">{output(result.drawUnits, 1)} units</strong>
               {" "}({output(result.doseMl, 3)} mL) on a U-100 insulin syringe per injection.
             </RecipeStep>
             <RecipeStep n="3">
@@ -173,8 +173,8 @@ function Calculator() {
           </div>
 
           {/* Syringe visual */}
-          <div className="mt-8 bg-[#0A0A0A] rounded-3xl p-6">
-            <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-[#A0A0A0] mb-3">Visual draw</div>
+          <div className="mt-8 bg-foreground rounded-3xl p-6">
+            <div className="text-[10px] font-mono uppercase tracking-[0.25em] text-muted-foreground mb-3">Visual draw</div>
             <SyringeVisual draw={validResult ? result.drawUnits : 0} capacity={syringeUnits} />
           </div>
 
@@ -186,12 +186,12 @@ function Calculator() {
           </div>
 
           {showError && result.error && (
-            <div className="mt-6 bg-[#F5DED4] border-2 border-[#B87A6A] rounded-2xl p-4 text-sm text-[#B87A6A] font-semibold" role="alert" data-testid="calc-error">
+            <div className="mt-6 bg-accent border-2 border-primary rounded-2xl p-4 text-sm text-primary font-semibold" role="alert" data-testid="calc-error">
               ⚠ {result.error}
             </div>
           )}
 
-          <p className="mt-8 text-[10px] font-mono uppercase tracking-[0.2em] text-[#A0A0A0] text-center">
+          <p className="mt-8 text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground text-center">
             Always verify with vendor COA · Research use only
           </p>
         </div>
@@ -207,7 +207,7 @@ function Step({ n, title, children }) {
   return (
     <div className="mt-10">
       <div className="flex items-center gap-3 mb-5">
-        <div className="w-9 h-9 rounded-full bg-[#B87A6A] text-white flex items-center justify-center text-sm font-bold shadow-[0_4px_14px_rgba(255,45,135,0.35)]">
+        <div className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold shadow-brand">
           {n}
         </div>
         <h3 className="text-xl font-bold">{title}</h3>
@@ -220,10 +220,10 @@ function Step({ n, title, children }) {
 function PillInput({ label, suffix, value, onChange, testId }) {
   return (
     <div>
-      <label htmlFor={testId} className="text-xs font-semibold uppercase tracking-wider text-[#5C5C5C]">
+      <label htmlFor={testId} className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
         {label}
       </label>
-      <div className="mt-3 flex items-center border border-[#E8CDBF] rounded-full pl-6 pr-6 py-1.5 focus-within:border-[#B87A6A] focus-within:shadow-[0_4px_14px_rgba(255,45,135,0.12)] transition">
+      <div className="mt-3 flex items-center border border-border rounded-full pl-6 pr-6 py-1.5 focus-within:border-primary focus-within:shadow-brand transition">
         <input
           type="number"
           min={0}
@@ -233,7 +233,7 @@ function PillInput({ label, suffix, value, onChange, testId }) {
           id={testId} data-testid={testId}
           className="min-w-0 flex-1 outline-none bg-transparent text-2xl font-bold font-mono py-2 w-full"
         />
-        <span className="text-xs font-bold uppercase tracking-wider text-[#A0A0A0] ml-2">
+        <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground ml-2">
           {suffix}
         </span>
       </div>
@@ -244,10 +244,10 @@ function PillInput({ label, suffix, value, onChange, testId }) {
 function RecipeStep({ n, children }) {
   return (
     <div className="flex items-start gap-4">
-      <div className="w-9 h-9 rounded-full bg-linear-to-br from-[#C99786] to-[#B87A6A] text-white flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-[0_4px_14px_rgba(255,45,135,0.35)]">
+      <div className="w-9 h-9 rounded-full bg-linear-to-br from-primary-soft to-primary text-primary-foreground flex items-center justify-center text-sm font-bold flex-shrink-0 shadow-brand">
         {n}
       </div>
-      <div className="flex-1 bg-[#FBF3EC] rounded-2xl px-5 py-3 text-sm leading-relaxed">
+      <div className="flex-1 bg-secondary rounded-2xl px-5 py-3 text-sm leading-relaxed">
         {children}
       </div>
     </div>
@@ -256,9 +256,9 @@ function RecipeStep({ n, children }) {
 
 function SupplyStat({ value, label, testId }) {
   return (
-    <div className="bg-[#FBF3EC] rounded-2xl p-4 text-center border border-[#E8CDBF]">
-      <div className="text-2xl font-black font-mono text-[#0A0A0A]" data-testid={testId}>{value}</div>
-      <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#5C5C5C] mt-1">{label}</div>
+    <div className="bg-secondary rounded-2xl p-4 text-center border border-border">
+      <div className="text-2xl font-black font-mono text-foreground" data-testid={testId}>{value}</div>
+      <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-muted-foreground mt-1">{label}</div>
     </div>
   );
 }
@@ -275,29 +275,29 @@ function SyringeVisual({ draw, capacity }) {
       <svg viewBox="0 0 500 110" className="w-full h-auto">
         <defs>
           <linearGradient id="pinkfill" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#B87A6A" />
-            <stop offset="100%" stopColor="#C99786" />
+            <stop offset="0%" stopColor="var(--primary)" />
+            <stop offset="100%" stopColor="var(--primary-soft)" />
           </linearGradient>
         </defs>
         {/* plunger handle */}
-        <rect x="2" y="38" width="20" height="40" rx="3" fill="#FFFFFF" />
-        <rect x="22" y="48" width="8" height="20" fill="#FFFFFF" />
-        <rect x="30" y="54" width={40} height="8" fill="#666" />
+        <rect x="2" y="38" width="20" height="40" rx="3" fill="var(--primary-foreground)" />
+        <rect x="22" y="48" width="8" height="20" fill="var(--primary-foreground)" />
+        <rect x="30" y="54" width={40} height="8" fill="var(--muted-foreground)" />
         {/* stopper */}
-        <rect x={barrelX + fillW - 8} y={barrelY - 2} width="8" height={barrelH + 4} fill="#B87A6A" />
+        <rect x={barrelX + fillW - 8} y={barrelY - 2} width="8" height={barrelH + 4} fill="var(--primary)" />
         {/* fill */}
         <rect x={barrelX} y={barrelY} width={fillW} height={barrelH} fill="url(#pinkfill)" />
         {/* barrel */}
-        <rect x={barrelX} y={barrelY} width={barrelW} height={barrelH} fill="none" stroke="#FFFFFF" strokeWidth="2" rx="4" />
+        <rect x={barrelX} y={barrelY} width={barrelW} height={barrelH} fill="none" stroke="var(--primary-foreground)" strokeWidth="2" rx="4" />
         {/* ticks */}
         {Array.from({ length: segCount + 1 }).map((_, i) => {
           const x = barrelX + (barrelW / segCount) * i;
           const isMajor = i % 2 === 0;
           return (
             <g key={i}>
-              <line x1={x} y1={barrelY - 6} x2={x} y2={barrelY} stroke="#FFFFFF" strokeWidth={isMajor ? 1.5 : 1} />
+              <line x1={x} y1={barrelY - 6} x2={x} y2={barrelY} stroke="var(--primary-foreground)" strokeWidth={isMajor ? 1.5 : 1} />
               {isMajor && (
-                <text x={x} y={barrelY - 10} fill="#A0A0A0" fontSize="9" textAnchor="middle" fontFamily="JetBrains Mono, monospace">
+                <text x={x} y={barrelY - 10} fill="var(--accent)" fontSize="9" textAnchor="middle" fontFamily="JetBrains Mono, monospace">
                   {Math.round((cap / segCount) * i)}
                 </text>
               )}
@@ -305,10 +305,10 @@ function SyringeVisual({ draw, capacity }) {
           );
         })}
         {/* needle hub */}
-        <rect x={barrelX + barrelW} y={barrelY + 8} width="14" height={barrelH - 16} fill="#FFFFFF" />
-        <line x1={barrelX + barrelW + 14} y1={barrelY + barrelH / 2} x2={barrelX + barrelW + 80} y2={barrelY + barrelH / 2} stroke="#FFFFFF" strokeWidth="2" />
+        <rect x={barrelX + barrelW} y={barrelY + 8} width="14" height={barrelH - 16} fill="var(--primary-foreground)" />
+        <line x1={barrelX + barrelW + 14} y1={barrelY + barrelH / 2} x2={barrelX + barrelW + 80} y2={barrelY + barrelH / 2} stroke="var(--primary-foreground)" strokeWidth="2" />
         {fillW > 40 && (
-          <text x={barrelX + fillW / 2} y={barrelY + barrelH / 2 + 4} fill="#FFFFFF" fontSize="12" fontFamily="JetBrains Mono, monospace" fontWeight="700" textAnchor="middle">
+          <text x={barrelX + fillW / 2} y={barrelY + barrelH / 2 + 4} fill="var(--primary-foreground)" fontSize="12" fontFamily="JetBrains Mono, monospace" fontWeight="700" textAnchor="middle">
             {(draw || 0).toFixed(1)} u
           </text>
         )}

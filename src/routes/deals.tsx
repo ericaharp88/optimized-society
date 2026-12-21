@@ -5,7 +5,7 @@ export const DAILY_DEALS_URL = 'https://ericas-deals.escorsur.chatgpt.site/';
 
 export const Route = createFileRoute('/deals')({
   staticData: { sitemap: true },
-  head: () => pageHead('Daily Deals', 'See Erica’s current vendor deals, discount codes and daily promotions, updated live for The Optimized Society.'),
+  head: () => pageHead('Daily Deals', 'See Erica’s current vendor deals, discount codes and daily promotions, updated live for Pep & Purpose by Erica.'),
   component: DailyDeals,
 });
 
@@ -19,6 +19,6 @@ function DailyDeals() {
       </div>
       <a href={DAILY_DEALS_URL} target="_blank" rel="noopener noreferrer sponsored" className="inline-flex shrink-0 self-start rounded-full bg-primary text-primary-foreground px-6 py-3 font-mono text-xs uppercase tracking-widest hover:bg-foreground md:self-auto">Open in a new tab ↗</a>
     </div>
-    <iframe src={DAILY_DEALS_URL} title="Erica’s Pepper Deals" data-testid="daily-deals-frame" loading="eager" allow="clipboard-write" className="block h-[1200px] md:h-[1400px] w-full rounded-2xl border border-border bg-card" />
+    <iframe src={DAILY_DEALS_URL} title="Erica’s Daily Deals" data-testid="daily-deals-frame" loading="eager" allow="clipboard-write" className="block h-[1200px] md:h-[1400px] w-full rounded-2xl border border-border bg-card" />
   </div>;
 }

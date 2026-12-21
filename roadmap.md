@@ -57,3 +57,6 @@
 - [ ] Publish the admin removal and existing mg default to the live site (waiting for the owner to publish).
 
 - [x] Integrate Erica’s live daily deals page into the site navigation and verify its desktop and phone display.
+
+- [x] Rebrand as Pep & Purpose by Erica with the supplied logo, artwork, palette and matching community name.
+- [x] Verify the new branding across public pages while preserving calculators, daily deals and the existing Skool address.
