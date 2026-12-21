@@ -60,3 +60,5 @@
 
 - [x] Rebrand as Pep & Purpose by Erica with the supplied logo, artwork, palette and matching community name.
 - [x] Verify the new branding across public pages while preserving calculators, daily deals and the existing Skool address.
+
+- [x] Replace the homepage After photo with Erica’s newly uploaded photo and check desktop and phone.

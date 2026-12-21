@@ -9,7 +9,7 @@ import {toast} from 'sonner';
 import {pageHead} from '@/components/site';
 import {subscribeNewsletter} from '@/lib/catalog.functions';
 import before from '@/assets/erica-before.asset.json';
-import after from '@/assets/erica-after.asset.json';
+import after from '@/assets/erica-after-updated.asset.json';
 import share from '@/assets/erica-share.asset.json';
 import brandBanner from '@/assets/pep-purpose-banner.asset.json';
 export const Route=createFileRoute('/')({staticData: { sitemap: true },head:()=>({...pageHead('Peptide education, wellness & community','Peptide education, wellness and community with Erica. Join Pep & Purpose by Erica for $5 one time.'),meta:[...pageHead('Peptide education, wellness & community','Peptide education, wellness and community with Erica.').meta,{property:'og:image',content:new URL(share.url,'https://optimizedsociety.com').href},{name:'twitter:image',content:new URL(share.url,'https://optimizedsociety.com').href}]}),loader:({context})=>context.queryClient.ensureQueryData(catalogQueryOptions('vendors',0)),component:Home});
