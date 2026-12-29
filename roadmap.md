@@ -62,3 +62,6 @@
 - [x] Verify the new branding across public pages while preserving calculators, daily deals and the existing Skool address.
 
 - [x] Replace the homepage After photo with Erica’s newly uploaded photo and check desktop and phone.
+
+- [x] Replace Telehealth with Skincare, retain Dear Brightly, and show all five confirmed skincare brands.
+- [x] Verify Skincare navigation, brand links, and the old Telehealth redirect on desktop and phone.
