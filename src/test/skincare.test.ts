@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from 'vitest';
-import { isRedirect } from '@tanstack/react-router';
 import { Route as telehealth } from '@/routes/telehealth';
 import { skincareQueryOptions } from '@/lib/skincare-query';
 import { listCatalog } from '@/lib/catalog.functions';
@@ -7,14 +6,10 @@ import { listCatalog } from '@/lib/catalog.functions';
 vi.mock('@/lib/catalog.functions', () => ({ listCatalog: vi.fn() }));
 
 describe('Skincare replacement', () => {
-  it('redirects old Telehealth links to Skincare and excludes the retired page from the sitemap', () => {
-    let thrown: unknown;
-    try { telehealth.options.beforeLoad?.({} as never); } catch (error) { thrown = error; }
-    expect(isRedirect(thrown)).toBe(true);
-    if (!isRedirect(thrown)) throw new Error('Expected redirect');
-    expect(thrown.options.to).toBe('/skin-care');
-    expect(thrown.status).toBe(301);
-    expect(telehealth.options.staticData?.sitemap).toBe(false);
+  it('keeps Telehealth as a separate public page alongside Skincare', () => {
+    expect(telehealth.options.beforeLoad).toBeUndefined();
+    expect(telehealth.options.component).toBeDefined();
+    expect(telehealth.options.staticData?.sitemap).toBe(true);
   });
 
   it('includes skincare brands in catalog order, including brands beyond the first page, but not other categories', async () => {

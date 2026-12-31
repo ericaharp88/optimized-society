@@ -65,3 +65,6 @@
 
 - [x] Replace Telehealth with Skincare, retain Dear Brightly, and show all five confirmed skincare brands.
 - [x] Verify Skincare navigation, brand links, and the old Telehealth redirect on desktop and phone.
+
+- [x] Restore the separate Telehealth page and menu link while preserving Skincare; checked desktop and phone.
+- [ ] Clarify the requested supplements change (waiting for the owner’s direction).
