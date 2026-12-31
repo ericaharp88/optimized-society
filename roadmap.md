@@ -67,4 +67,4 @@
 - [x] Verify Skincare navigation, brand links, and the old Telehealth redirect on desktop and phone.
 
 - [x] Restore the separate Telehealth page and menu link while preserving Skincare; checked desktop and phone.
-- [ ] Clarify the requested supplements change (waiting for the owner’s direction).
+- [x] Supplements: owner chose to keep the existing Vendors category unchanged.
