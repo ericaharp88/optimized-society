@@ -11,4 +11,4 @@ export function CatalogError({error,reset}:{error:Error;reset:()=>void}){const r
 export function CatalogNotFound(){return <div className="p-12">This catalog page was not found. <Link to="/">Go home</Link></div>}
 
 export const COMMUNITY_URL='https://www.skool.com/ericas-elevated-life-9005';
-export function CommunityBanner(){return <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="community-strip"><span>✧</span><strong>Join Pep & Purpose by Erica community</strong><i>·</i><b>FREE TO JOIN</b><small>JOIN NOW →</small></a>;}
+export function CommunityBanner(){return <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer" className="community-strip"><span>✧</span><strong>Join Pep & Purpose by Erica community</strong><i>·</i><b>$5 TO JOIN</b><small>JOIN NOW →</small></a>;}
